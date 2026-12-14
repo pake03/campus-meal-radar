@@ -1,0 +1,26 @@
+{
+  "name": "@meal-radar/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vue-tsc --noEmit && vite build",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@meal-radar/insights": "*",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "^2.4.6",
+    "@vitest/coverage-v8": "^4.0.15",
+    "jsdom": "^27.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.3",
+    "vitest": "^4.0.15",
+    "vue-tsc": "^3.1.4"
+  }
+}

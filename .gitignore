@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+apps/api/generated/
+apps/api/prisma/*.db
+apps/api/prisma/*.db-journal
+*.docx
+!docs/设计说明书.docx
+*.pdf
+artifacts/rendered/
+/docs/demo-video/

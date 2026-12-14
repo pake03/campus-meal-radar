@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: meal-radar-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mealradar
+      POSTGRES_PASSWORD: mealradar
+      POSTGRES_DB: mealradar
+    ports:
+      - "5433:5432"
+    volumes:
+      - meal-radar-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mealradar -d mealradar"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  app:
+    build: .
+    container_name: meal-radar-app
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://mealradar:mealradar@postgres:5432/mealradar?schema=public
+      JWT_SECRET: ${JWT_SECRET:-local-development-secret-change-before-deploy-123456}
+      NODE_ENV: production
+      PORT: 8787
+      SEED_STUDENT_PASSWORD: ${SEED_STUDENT_PASSWORD:-student123}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-admin123}
+    ports:
+      - "8787:8787"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["sh", "-c", "npm run db:migrate && npm run db:seed && npm start"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  meal-radar-db:

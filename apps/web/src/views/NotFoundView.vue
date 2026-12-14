@@ -1,0 +1,1 @@
+<template><section class="not-found"><span class="eyebrow">404 / WRONG TURN</span><h1>走错食堂了。</h1><p>这条路暂时没有菜单信息。</p><RouterLink to="/" class="button button-dark">回到首页 <span>↗</span></RouterLink></section></template>

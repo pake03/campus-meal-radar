@@ -1,0 +1,27 @@
+{
+  "name": "campus-meal-radar",
+  "private": true,
+  "type": "module",
+  "workspaces": ["apps/web", "apps/insights", "apps/api"],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev -w @meal-radar/api",
+    "dev:web": "npm run dev -w @meal-radar/web",
+    "build": "npm run build -w @meal-radar/insights && npm run build -w @meal-radar/web && npm run build -w @meal-radar/api",
+    "test": "npm run test --workspaces --if-present",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
+    "db:generate": "npm run db:generate -w @meal-radar/api",
+    "db:migrate": "npm run db:migrate -w @meal-radar/api",
+    "db:seed": "npm run db:seed -w @meal-radar/api",
+    "start": "npm run start -w @meal-radar/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.6"
+    }
+  }
+}
