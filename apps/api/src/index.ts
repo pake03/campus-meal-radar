@@ -12,7 +12,7 @@ if (process.env.NODE_ENV === 'production' && (!jwtSecret || jwtSecret.length < 3
   throw new Error('JWT_SECRET must contain at least 32 characters in production')
 }
 const directory = path.dirname(fileURLToPath(import.meta.url))
-const staticDirectory = path.resolve(directory, '../../web/dist')
+const staticDirectory = path.resolve(directory, '../../../web/dist')
 const app = createApplication({
   repository: new PrismaMealRepository(prisma),
   jwtSecret: jwtSecret || 'local-only-secret-do-not-use-in-production',
